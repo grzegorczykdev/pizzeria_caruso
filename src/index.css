@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 20 12% 14%;
+
+    --card: 35 25% 97%;
+    --card-foreground: 20 12% 14%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 20 12% 14%;
+
+    --primary: 355 82% 42%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 35 30% 96%;
+    --secondary-foreground: 20 12% 14%;
+
+    --muted: 35 20% 95%;
+    --muted-foreground: 20 8% 42%;
+
+    --accent: 355 82% 42%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 35 18% 90%;
+    --input: 35 18% 90%;
+    --ring: 355 82% 42%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 20 12% 14%;
+    --sidebar-primary: 355 82% 42%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 35 20% 95%;
+    --sidebar-accent-foreground: 20 12% 14%;
+    --sidebar-border: 35 18% 90%;
+    --sidebar-ring: 355 82% 42%;
+
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+
+    --shadow-soft: 0 4px 24px hsl(25 20% 10% / 0.07);
+    --shadow-card: 0 2px 12px hsl(25 20% 10% / 0.04);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+  }
+
+  section, footer {
+    scroll-margin-top: 6rem;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(355 82% 42%), hsl(355 70% 55%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+}
