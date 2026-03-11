@@ -88,25 +88,29 @@ const Navbar = ({ solid = false }: { solid?: boolean }) => {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="lg:hidden fixed inset-0 top-0 bg-white z-40"
+            className="lg:hidden fixed inset-0 z-[100] bg-white min-h-screen w-full"
+            style={{ backgroundColor: "#ffffff" }}
           >
-            <div className="flex items-center justify-between px-6 py-4 border-b border-border">
+            <div
+              className="flex items-center justify-between px-6 pb-5 border-b border-gray-200"
+              style={{ paddingTop: "calc(1.25rem + env(safe-area-inset-top, 0px))" }}
+            >
               <Link to="/" onClick={() => setMenuOpen(false)}>
                 <img src={logo} alt="Caruso" className="h-10" />
               </Link>
               <button
                 onClick={() => setMenuOpen(false)}
-                className="p-2 text-foreground"
-                aria-label="Close menu"
+                className="p-2 -m-2 text-gray-800 hover:text-primary transition-colors"
+                aria-label="Cerrar menú"
               >
                 <X size={24} />
               </button>
             </div>
-            <div className="flex flex-col items-center justify-center gap-8 py-16">
+            <div className="flex flex-col items-center justify-center gap-8 py-16 px-6">
               {links.map((l, i) => (
                 <motion.a
                   key={l.href}
@@ -115,7 +119,7 @@ const Navbar = ({ solid = false }: { solid?: boolean }) => {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.05 }}
-                  className="font-body text-xl font-medium uppercase tracking-wider text-foreground/80 hover:text-primary transition-colors"
+                  className="font-body text-xl font-semibold uppercase tracking-wider text-gray-800 hover:text-primary transition-colors"
                 >
                   {l.label}
                 </motion.a>
@@ -125,7 +129,7 @@ const Navbar = ({ solid = false }: { solid?: boolean }) => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
-                className="flex items-center gap-2 bg-primary px-8 py-3.5 rounded-full font-body font-semibold text-white mt-4"
+                className="flex items-center gap-2 bg-primary hover:bg-primary/90 px-8 py-3.5 rounded-full font-body font-semibold text-white mt-4"
               >
                 <Phone size={16} />
                 Llamar ahora
